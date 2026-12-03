@@ -36,8 +36,7 @@ class PortfolioWeb extends StatelessWidget {
       secondary: AppColors.accent,
       surface: AppColors.bgCard,
     ),
-    textTheme:
-        GoogleFonts.plusJakartaSansTextTheme(ThemeData.dark().textTheme),
+    textTheme: GoogleFonts.plusJakartaSansTextTheme(ThemeData.dark().textTheme),
   );
 
   @override
@@ -1160,7 +1159,10 @@ class _AnimatedAvatarState extends State<_AnimatedAvatar>
           ),
         ),
       ),
-    ).animate().fade(delay: 160.ms, duration: 350.ms).scale(begin: const Offset(0.92, 0.92));
+    )
+        .animate()
+        .fade(delay: 160.ms, duration: 350.ms)
+        .scale(begin: const Offset(0.92, 0.92));
   }
 }
 
@@ -1528,8 +1530,7 @@ class _StatCardState extends State<_StatCard> {
                 color: widget.data.color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child:
-                  Icon(widget.data.icon, color: widget.data.color, size: 26),
+              child: Icon(widget.data.icon, color: widget.data.color, size: 26),
             ),
             const SizedBox(height: 20),
             _AnimatedCounterText(
@@ -2446,7 +2447,7 @@ class _ProjectsSection extends StatelessWidget {
               accentColor: AppColors.primary,
               androidUrl:
                   'https://play.google.com/store/apps/details?id=com.caleni.appMarkV3',
-              iosComingSoon: true,
+              iosUrl: 'https://apps.apple.com/us/app/mark-v3/id6838519030',
               imagePaths: const [
                 'assets/mark/1.jpg',
                 'assets/mark/2.jpg',
@@ -2575,13 +2576,9 @@ class _ProjectCard extends StatefulWidget {
   final List<String> tags;
   final List<Color> gradient;
   final Color accentColor;
-  final String? url, githubUrl, androidUrl;
+  final String? url, githubUrl, androidUrl, iosUrl;
   final List<String>? imagePaths;
-  final bool showFlutterLogo,
-      isMobileCarousel,
-      isPromoShowcase,
-      isPrivate,
-      iosComingSoon;
+  final bool showFlutterLogo, isMobileCarousel, isPromoShowcase, isPrivate;
 
   const _ProjectCard({
     required this.title,
@@ -2592,12 +2589,12 @@ class _ProjectCard extends StatefulWidget {
     this.url,
     this.githubUrl,
     this.androidUrl,
+    this.iosUrl,
     this.imagePaths,
     this.showFlutterLogo = false,
     this.isMobileCarousel = true,
     this.isPromoShowcase = false,
     this.isPrivate = false,
-    this.iosComingSoon = false,
   });
 
   @override
@@ -2753,11 +2750,16 @@ class _ProjectCardState extends State<_ProjectCard> {
                                 isFa: true,
                               ),
                             ),
-                          if (widget.iosComingSoon)
-                            const _ComingSoonStoreBadge(
-                              icon: FontAwesomeIcons.apple,
-                              label: 'iOS · Próximamente',
-                              tooltip: 'Disponible próximamente en App Store',
+                          if (widget.iosUrl != null)
+                            Tooltip(
+                              message: 'Descargar en App Store (iOS)',
+                              child: _SmallActionButton(
+                                icon: FontAwesomeIcons.appStoreIos,
+                                label: 'iOS',
+                                color: AppColors.accentCyan,
+                                onTap: () => _launchExternalUrl(widget.iosUrl!),
+                                isFa: true,
+                              ),
                             ),
                           if (widget.url != null)
                             _SmallActionButton(
@@ -2807,50 +2809,6 @@ class _ProjectCardState extends State<_ProjectCard> {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ComingSoonStoreBadge extends StatelessWidget {
-  final FaIconData icon;
-  final String label;
-  final String tooltip;
-
-  const _ComingSoonStoreBadge({
-    required this.icon,
-    required this.label,
-    required this.tooltip,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: AppColors.textSecondary.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: AppColors.textSecondary.withValues(alpha: 0.25),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FaIcon(icon, size: 13, color: AppColors.textSecondary),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
         ),
       ),
     );
@@ -3271,7 +3229,9 @@ class _ImageCarouselState extends State<_ImageCarousel> {
     _startDelayTimer = Timer(const Duration(milliseconds: 3000), () {
       if (!mounted) return;
       _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
-        if (!mounted || !_pageController.hasClients || !_isVisibleInViewport()) {
+        if (!mounted ||
+            !_pageController.hasClients ||
+            !_isVisibleInViewport()) {
           return;
         }
         final nextPage = (_currentPage + 1) % widget.imagePaths.length;
@@ -3429,8 +3389,7 @@ class _ImageCarouselState extends State<_ImageCarousel> {
                                             : BoxFit.contain,
                                         width: double.infinity,
                                         height: double.infinity,
-                                        cacheWidth:
-                                            widget.isMobile ? 480 : 720,
+                                        cacheWidth: widget.isMobile ? 480 : 720,
                                         gaplessPlayback: true,
                                       ),
                                     ),
