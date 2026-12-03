@@ -316,7 +316,7 @@ class _GlassNavBar extends StatelessWidget {
                 icon: Icons.download_rounded,
                 onTap: () async {
                   const url =
-                      'https://drive.google.com/file/d/11q1RIElbN9IzIITODxjgntz3cA7zrjlu/view?usp=sharing';
+                      'https://drive.google.com/file/d/1rrs2iQvE2cT4rduY41GAwiQeTCbcKEvX/view?usp=sharing';
                   final uri = Uri.parse(url);
                   if (await canLaunchUrl(uri)) await launchUrl(uri);
                 },
@@ -379,7 +379,7 @@ class _GlassNavBar extends StatelessWidget {
                 onTap: () async {
                   Navigator.pop(context);
                   const url =
-                      'https://drive.google.com/file/d/11q1RIElbN9IzIITODxjgntz3cA7zrjlu/view?usp=sharing';
+                      'https://drive.google.com/file/d/1rrs2iQvE2cT4rduY41GAwiQeTCbcKEvX/view?usp=sharing';
                   final uri = Uri.parse(url);
                   if (await canLaunchUrl(uri)) await launchUrl(uri);
                 },
@@ -955,7 +955,7 @@ class _HeroSection extends StatelessWidget {
               large: true,
               onTap: () async {
                 const url =
-                    'https://drive.google.com/file/d/11q1RIElbN9IzIITODxjgntz3cA7zrjlu/view?usp=sharing';
+                    'https://drive.google.com/file/d/1rrs2iQvE2cT4rduY41GAwiQeTCbcKEvX/view?usp=sharing';
                 final uri = Uri.parse(url);
                 if (await canLaunchUrl(uri)) await launchUrl(uri);
               },
